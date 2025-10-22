@@ -227,7 +227,7 @@ export default function ChatAnalyticsRealtimeDemo() {
     const interval = setInterval(() => {
       const ts = Date.now();
       const user = sampleUsers[Math.floor(Math.random() * sampleUsers.length)];
-      const text = sampleTexts[Math.floor(Math.random() * sampleUsers.length) % sampleTexts.length];
+      const text = sampleTexts[Math.floor(Math.random() * sampleTexts.length)];
       const topic = topics[Math.floor(Math.random() * topics.length)] as Topic;
 
       const base = /fail|crash|refund|wait|closed|locked|outage|not working/i.test(text)
@@ -381,7 +381,7 @@ export default function ChatAnalyticsRealtimeDemo() {
 
   // =================== UI ===================
   return (
-    <div className="min-h=[92vh] w-full bg-[#070b14] text-slate-100 relative overflow-hidden">
+    <div className="min-h-[92vh] w-full bg-[#070b14] text-slate-100 relative overflow-hidden">
       {/* Grand animated backdrop */}
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute -top-24 -left-20 h-80 w-80 rounded-full bg-fuchsia-600/20 blur-3xl animate-pulse" />
@@ -504,7 +504,7 @@ export default function ChatAnalyticsRealtimeDemo() {
                   <div className="mb-2 flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <div className="text-sm text-slate-300">Sentiment over time</div>
-                      <HelpCircle className="w-4 h-4 text-slate-400" title="Window = total range shown. Aggregation = 1s buckets." />
+                      <span title="Window = total range shown. Aggregation = 1s buckets."><HelpCircle className="w-4 h-4 text-slate-400"   aria-hidden="true" /></span>
                     </div>
                     <div className="flex items-center gap-3">
                       <div className="bg-white/10 rounded-lg p-1 flex items-center">
@@ -767,7 +767,7 @@ export default function ChatAnalyticsRealtimeDemo() {
 
         {/* Footer */}
         <div className="mt-6 text-xs text-slate-400 flex items-center justify-between">
-          <div>Front-end demo: simulated stream & windowed aggregations. Hook up FastAPI → Kafka → Elastic to go live.</div>
+          <div>Front‑end demo: simulated stream & windowed aggregations. Hook up FastAPI → Kafka → Elastic to go live.</div>
           <div className="flex items-center gap-2 text-slate-500"><Sparkles className="w-3 h-3" /> Tips: (/) search • (P) pause • (E) export</div>
         </div>
       </div>
